@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title id="title">داشبورد مرکزی | افغان‌نقد</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; background-color: #f0f4f8; direction: rtl; margin: 0; padding: 0; color: #333; }
+    #language-bar { background:#0077cc; color:#fff; padding:10px 20px; text-align:center; }
+    #language-bar select { padding:6px; border-radius:6px; font-size:14px; }
+    header { background-color: #0077cc; color: #fff; padding: 20px; text-align: center; }
+    .container { max-width: 1000px; margin: auto; padding: 30px; }
+    .section { background: #fff; margin-bottom: 25px; padding: 20px; border-radius: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.05); }
+    h2 { color: #0077cc; margin-bottom: 15px; font-size: 20px; }
+    ul { padding-right: 20px; margin: 0; }
+    ul li { margin-bottom: 10px; font-size: 16px; }
+    a { color: #0077cc; text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- انتخاب زبان -->
+  <div id="language-bar">
+    🌐 <span id="lang-label">انتخاب زبان:</span>
+    <select id="language-select" onchange="changeLanguage()">
+      <option value="fa">فارسی</option>
+      <option value="ps">پشتو</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <header>
+    <h1 id="dashboard-title">داشبورد مرکزی افغان‌نقد</h1>
+    <p id="dashboard-sub">دسترسی کامل به تمام بخش‌های پلتفرم</p>
+  </header>
+
+  <div class="container">
+
+    <div class="section">
+      <h2 id="section-education">📘 آموزش‌ها و راهنمایی‌ها</h2>
+      <ul>
+        <li><a href="how-it-works.html" id="link-how">طریقه استفاده از پلتفرم</a></li>
+        <li><a href="learn.html" id="link-learn">لیست آموزش‌های رایگان</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2 id="section-skills">📋 مهارت‌ها و خدمات قابل درآمد</h2>
+      <ul>
+        <li><a href="skills-form.html" id="link-skill-form">ثبت مهارت‌ها</a></li>
+        <li><a href="skills-display.html" id="link-skill-display">نمایش عمومی مهارت‌ها</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2 id="section-art">🎨 آثار هنری و خلاقانه</h2>
+      <ul>
+        <li><a href="art-submit.html" id="link-art-form">ارسال آثار هنری</a></li>
+        <li><a href="art-display.html" id="link-art-display">نمایش عمومی آثار</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2 id="section-items">♻️ اجناس دست‌دوم</h2>
+      <ul>
+        <li><a href="used-items-form.html" id="link-items-form">ثبت اجناس قابل فروش</a></li>
+        <li><a href="used-items-display.html" id="link-items-display">نمایش اجناس ثبت‌شده</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2 id="section-ads">📢 تبلیغات و درآمد از مشاهده</h2>
+      <ul>
+        <li><a href="ads-center.html" id="link-ads-form">ثبت تبلیغ جدید</a></li>
+        <li><a href="ads-display.html" id="link-ads-display">نمایش تبلیغات و برنامه‌های اینترنتی</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2 id="section-consulting">🧠 مشاوره‌های تخصصی</h2>
+      <ul>
+        <li><a href="consulting.html" id="link-consulting-form">درخواست مشاوره</a></li>
+        <li><a href="consulting-display.html" id="link-consulting-display">نمایش سوالات مشاوره‌ای</a></li>
+        <li><a href="consulting-answers.html" id="link-consulting-answers">پاسخ‌های تخصصی مشاوران</a></li>
+        <li><a href="consultants.html" id="link-consultants">معرفی مشاوران تخصصی</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2 id="section-survey">🗣️ نظرسنجی و بازخورد</h2>
+      <ul>
+        <li><a href="survey.html" id="link-survey-form">ثبت نظر و پیشنهاد</a></li>
+        <li><a href="survey-display.html" id="link-survey-display">نمایش نظرات کاربران</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2 id="section-admin">🎛️ پنل مدیریت</h2>
+      <ul>
+        <li><a href="admin-dashboard.html" id="link-admin">ورود مدیر و کنترل کامل</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2 id="section-user">🧾 ثبت‌نام و ورود کاربران</h2>
+      <ul>
+        <li><a href="register.html" id="link-register">ثبت‌نام کاربران جدید</a></li>
+        <li><a href="login.html" id="link-login">ورود به حساب کاربری</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    const translations = {
+      fa: {
+        title: "داشبورد مرکزی | افغان‌نقد",
+        langLabel: "انتخاب زبان:",
+        dashboardTitle: "داشبورد مرکزی افغان‌نقد",
+        dashboardSub: "دسترسی کامل به تمام بخش‌های پلتفرم",
+        sectionEducation: "📘 آموزش‌ها و راهنمایی‌ها",
+        linkHow: "طریقه استفاده از پلتفرم",
+        linkLearn: "لیست آموزش‌های رایگان",
+        sectionSkills: "📋 مهارت‌ها و خدمات قابل درآمد",
+        linkSkillForm: "ثبت مهارت‌ها",
+        linkSkillDisplay: "نمایش عمومی مهارت‌ها",
+        sectionArt: "🎨 آثار هنری و خلاقانه",
+        linkArtForm: "ارسال آثار هنری",
+        linkArtDisplay: "نمایش عمومی آثار",
+        sectionItems: "♻️ اجناس دست‌دوم",
+        linkItemsForm: "ثبت اجناس قابل فروش",
+        linkItemsDisplay: "نمایش اجناس ثبت‌شده",
+        sectionAds: "📢 تبلیغات و درآمد از مشاهده",
+        linkAdsForm: "ثبت تبلیغ جدید",
+        linkAdsDisplay: "نمایش تبلیغات و برنامه‌های اینترنتی",
+        sectionConsulting: "🧠 مشاوره‌های تخصصی",
+        linkConsultingForm: "درخواست مشاوره",
+        linkConsultingDisplay: "نمایش سوالات مشاوره‌ای",
+        linkConsultingAnswers: "پاسخ‌های تخصصی مشاوران",
+        linkConsultants: "معرفی مشاوران تخصصی",
+        sectionSurvey: "🗣️ نظرسنجی و بازخورد",
+        linkSurveyForm: "ثبت نظر و پیشنهاد",
+        linkSurveyDisplay: "نمایش نظرات کاربران",
+        sectionAdmin: "🎛️ پنل مدیریت",
+        linkAdmin: "ورود مدیر و کنترل کامل",
+        sectionUser: "🧾 ثبت‌نام و ورود کاربران",
+        linkRegister: "ثبت‌نام کاربران جدید",
+        linkLogin: "ورود به حساب کاربری"
+      },
+      ps:

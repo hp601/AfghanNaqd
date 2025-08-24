@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>تماس با پشتیبانی | افغان‌کَش</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #f9f9f9;
+      direction: rtl;
+      padding: 30px;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    h2 {
+      text-align: center;
+      color: #0077cc;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 20px;
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>تماس با تیم پشتیبانی افغان‌کَش</h2>
+    <form id="contactForm">
+      <label for="name">نام شما</label>
+      <input type="text" id="name" required>
+
+      <label for="email">ایمیل (اختیاری)</label>
+      <input type="email" id="email">
+
+      <label for="message">پیام یا سوال شما</label>
+      <textarea id="message" rows="4" required></textarea>
+
+      <button type="submit">ارسال پیام</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+      };
+      fetch("https://script.google.com/macros/s/YOUR_CONTACT_WEB_APP_URL/exec", {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(response => {
+        alert("✅ پیام شما با موفقیت ارسال شد");
+        document.getElementById("contactForm").reset();
+      })
+      .catch(error => {
+        alert("❌ خطا در ارسال پیام. لطفاً دوباره تلاش کنید.");
+      });
+    });
+  </script>
+</body>
+</html>

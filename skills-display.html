@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>نمایش مهارت‌ها | افغان‌کَش</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #f0f4f8;
+      direction: rtl;
+      padding: 30px;
+      color: #333;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    h2 {
+      text-align: center;
+      color: #0077cc;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: #eef;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.03);
+    }
+    .card h3 {
+      margin: 0;
+      color: #222;
+    }
+    .card p {
+      margin: 8px 0;
+      color: #555;
+    }
+    .loading {
+      text-align: center;
+      color: #888;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>مهارت‌های ثبت‌شده توسط کاربران افغان‌کَش</h2>
+    <div id="skills-list" class="loading">در حال بارگذاری اطلاعات...</div>
+  </div>
+
+  <script>
+    fetch("https://script.google.com/macros/s/AKfycbxm8K-EEl7YEKUzqO-sMrocJVxFZr4vjjw_9qL-KvJpdu0lc5gbPDf68PTwcJNkU5PE/exec")
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById("skills-list");
+        container.innerHTML = "";
+        data.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <h3>${item.skill}</h3>
+            <p>${item.description}</p>
+            <p><strong>تاریخ ثبت:</strong> ${new Date(item.date).toLocaleDateString('fa-IR')}</p>
+          `;
+          container.appendChild(card);
+        });
+      })
+      .catch(error => {
+        document.getElementById("skills-list").innerText = "❌ خطا در دریافت اطلاعات از سرور";
+      });
+  </script>
+</body>
+</html>

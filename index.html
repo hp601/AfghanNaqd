@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>افغان‌نقد | خانه</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #f9f9f9;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    #language-bar {
+      background:#0077cc;
+      color:#fff;
+      padding:10px 20px;
+      text-align:center;
+    }
+    #language-bar select {
+      padding:6px;
+      border-radius:6px;
+      font-size:14px;
+    }
+    header {
+      background-color: #0077cc;
+      color: #fff;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .welcome {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+    .welcome h2 {
+      color: #0077cc;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+    .welcome p {
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .quran {
+      font-size: 18px;
+      color: #444;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .buttons a {
+      display: inline-block;
+      background-color: #0077cc;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      margin: 10px;
+    }
+    .buttons a:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="language-bar">
+    🌐 انتخاب زبان:
+    <select id="language-select" onchange="changeLanguage()">
+      <option value="fa">فارسی</option>
+      <option value="ps">پشتو</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <header>
+    <h1>افغان‌نقد | AfghanCash</h1>
+    <p id="header-sub">پلتفرم ملی برای درآمدزایی، مشاوره و نمایش مهارت‌های افغان‌ها</p>
+  </header>
+
+  <div class="container">
+    <div class="welcome">
+      <h2 id="welcome">👋 خوش آمدید!</h2>
+      <p id="intro">به افغان‌نقد خوش آمدید – جایگاهی برای معرفی مهارت‌ها، فروش آثار، دریافت مشاوره و کسب درآمد دیجیتال.</p>
+      <div class="quran" id="quran">وَاللهُ خَیْرُ الرَّازِقِینَ</div>
+    </div>
+
+    <div class="buttons">
+      <a id="login-btn" href="login.html">ورود کاربران</a>
+      <a id="register-btn" href="register.html">ثبت‌نام کاربران</a>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      fa: {
+        header: "پلتفرم ملی برای درآمدزایی، مشاوره و نمایش مهارت‌های افغان‌ها",
+        welcome: "👋 خوش آمدید!",
+        intro: "به افغان‌نقد خوش آمدید – جایگاهی برای معرفی مهارت‌ها، فروش آثار، دریافت مشاوره و کسب درآمد دیجیتال.",
+        quran: "وَاللهُ خَیْرُ الرَّازِقِینَ",
+        login: "ورود کاربران",
+        register: "ثبت‌نام کاربران"
+      },
+      ps: {
+        header: "د افغانانو لپاره یو ملي پلاتفورم د مهارتونو، هنرونو او مشورو لپاره",
+        welcome: "👋 ښه راغلاست!",
+        intro: "افغان‌نقد ته ښه راغلاست – د افغانانو لپاره یو ملي پلاتفورم د مهارتونو، هنرونو او مشورو لپاره.",
+        quran: "او الله بهترین رزق ورکونکی دی",
+        login: "د کاروونکو ننوتل",
+        register: "د کاروونکو ثبت‌نام"
+      },
+      en: {
+        header: "A national platform for Afghan skills, consulting, and digital earning",
+        welcome: "👋 Welcome!",
+        intro: "Welcome to AfghanCash – A national platform for Afghan skills, creativity, and digital earning.",
+        quran: "And Allah is the best of providers",
+        login: "User Login",
+        register: "User Registration"
+      }
+    };
+
+    function changeLanguage() {
+      const lang = document.getElementById("language-select").value;
+      localStorage.setItem("afghancash-lang", lang);
+      applyTranslations(lang);
+    }
+
+    function applyTranslations(lang) {
+      const t = translations[lang];
+      document.getElementById("header-sub").innerText = t.header;
+      document.getElementById("welcome").innerText = t.welcome;
+      document.getElementById("intro").innerText = t.intro;
+      document.getElementById("quran").innerText = t.quran;
+      document.getElementById("login-btn").innerText = t.login;
+      document.getElementById("register-btn").innerText = t.register;
+    }
+
+    window.onload = function() {
+      const lang = localStorage.getItem("afghancash-lang") || "fa";
+      document.getElementById("language-select").value = lang;
+      applyTranslations(lang);
+    };
+  </script>
+</body>
+</html>

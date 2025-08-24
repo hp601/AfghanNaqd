@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>نمایش تبلیغات و برنامه‌های اینترنتی | افغان‌کَش</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; background-color: #f0f4f8; direction: rtl; padding: 20px; color: #333; }
+    .container { max-width: 1000px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.05); }
+    h2 { text-align: center; color: #0077cc; margin-bottom: 25px; }
+    .filter { margin-bottom: 20px; text-align: center; }
+    .filter select { padding: 10px; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; }
+    .ad-card { background: #eef; padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.03); }
+    .ad-card h3 { margin: 0; font-size: 18px; color: #222; }
+    .ad-card p { margin: 8px 0; font-size: 15px; color: #555; }
+    .contact-btn { display: inline-block; background: #0077cc; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+    .web-section { background: #fff; padding: 20px; margin-top: 40px; border-radius: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.03); }
+    .web-section h3 { color: #0077cc; margin-bottom: 15px; }
+    .web-link { margin-bottom: 10px; }
+    .web-link a { color: #0077cc; font-weight: bold; text-decoration: none; }
+    .web-link a:hover { text-decoration: underline; }
+
+    @media screen and (max-width: 600px) {
+      .ad-card h3 { font-size: 16px; }
+      .ad-card p { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>تبلیغات فعال و برنامه‌های اینترنتی مفید برای افغان‌ها</h2>
+
+    <!-- فیلتر دسته‌بندی -->
+    <div class="filter">
+      <label for="category">فیلتر بر اساس دسته‌بندی:</label>
+      <select id="category">
+        <option value="همه">همه</option>
+        <option value="تکنالوژی">💻 تکنالوژی</option>
+        <option value="بانکداری">🏦 بانکداری</option>
+        <option value="مخابراتی">📡 مخابراتی</option>
+        <option value="خوراک">🍲 خوراک</option>
+        <option value="پوشاک">👕 پوشاک</option>
+        <option value="آموزشی">🎓 آموزشی و تحصیلی</option>
+      </select>
+    </div>
+
+    <!-- لیست تبلیغات -->
+    <div id="ads-list">
+      <!-- تبلیغات به‌صورت پویا بارگذاری می‌شوند -->
+    </div>
+
+    <!-- معرفی سایت‌ها و برنامه‌های اینترنتی -->
+    <div class="web-section">
+      <h3>🌐 برنامه‌ها و سایت‌های مفید برای افغان‌ها</h3>
+      <div class="web-link"><a href="https://hesabpay.af">HesabPay</a> – انتقال پول و پرداخت دیجیتال</div>
+      <div class="web-link"><a href="https://afghanhost.af">AfghanHost</a> – هاستینگ و دامنه با پشتیبانی فارسی</div>
+      <div class="web-link"><a href="https://roshan.af">Roshan</a> – خدمات مخابراتی و اینترنت</div>
+      <div class="web-link"><a href="https://mtn.com.af">MTN Afghanistan</a> – بسته‌های اینترنتی و سیم‌کارت</div>
+      <div class="web-link"><a href="https://dars.af">Dars.af</a> – آموزش آنلاین رایگان برای افغان‌ها</div>
+    </div>
+  </div>
+
+  <script>
+    const ads = [
+      { title: "SmartPay App", category: "تکنالوژی", description: "اپلیکیشن پرداخت امن برای افغان‌ها", contact: "078XXXXXXX" },
+      { title: "بورسیه دانشگاه آسیایی", category: "آموزشی", description: "ثبت‌نام بورسیه تا پایان ماه جاری", contact: "070XXXXXXX" },
+      { title: "چپن بلخی", category: "پوشاک", description: "لباس سنتی با طراحی مدرن", contact: "077XXXXXXX" },
+      { title: "مربای خانگی مزار", category: "خوراک", description: "تولید خانگی با طعم طبیعی", contact: "079XXXXXXX" },
+      { title: "Roshan 4G", category: "مخابراتی", description: "اینترنت پرسرعت در شهرهای بزرگ", contact: "075XXXXXXX" },
+      { title: "HesabPay", category: "بانکداری", description: "انتقال پول داخلی و بین‌المللی", contact: "076XXXXXXX" }
+    ];
+
+    function renderAds(selectedCategory) {
+      const container = document.getElementById("ads-list");
+      container.innerHTML = "";
+
+      const filtered = selectedCategory === "همه" ? ads : ads.filter(ad => ad.category === selectedCategory);
+
+      if (filtered.length === 0) {
+        container.innerHTML = "<p>هیچ تبلیغ مرتبطی یافت نشد.</p>";
+        return;
+      }
+
+      filtered.forEach(ad => {
+        const card = document.createElement("div");
+        card.className = "ad-card";
+        card.innerHTML = `
+          <h3>${ad.title}</h3>
+          <p><strong>دسته‌بندی:</strong> ${ad.category}</p>
+          <p>${ad.description}</p>
+          <p><strong>امتیاز کاربران:</strong> ⭐⭐⭐⭐☆ (۴.۲ از ۵)</p>
+          <a class="contact-btn" href="tel:${ad.contact}">تماس با تبلیغ‌دهنده</a>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("category").addEventListener("change", function() {
+      renderAds(this.value);
+    });
+
+    renderAds("همه");
+  </script>
+</body>
+</html>

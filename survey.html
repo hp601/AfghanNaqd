@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>نظرسنجی کاربران | افغان‌کَش</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #f9f9f9;
+      direction: rtl;
+      padding: 30px;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    h2 {
+      text-align: center;
+      color: #0077cc;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 20px;
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>نظرسنجی کاربران افغان‌کَش</h2>
+    <form id="surveyForm">
+      <label for="satisfaction">آیا از پلتفرم افغان‌کَش راضی هستید؟</label>
+      <select id="satisfaction" required>
+        <option value="">انتخاب کنید</option>
+        <option value="بله">بله</option>
+        <option value="نه">نه</option>
+        <option value="نظری ندارم">نظری ندارم</option>
+      </select>
+
+      <label for="suggestion">چه پیشنهادی برای بهتر شدن دارید؟</label>
+      <textarea id="suggestion" rows="4" required></textarea>
+
+      <button type="submit">ارسال نظر</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("surveyForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const data = {
+        satisfaction: document.getElementById("satisfaction").value,
+        suggestion: document.getElementById("suggestion").value
+      };
+      fetch("https://script.google.com/macros/s/YOUR_SURVEY_WEB_APP_URL/exec", {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(response => {
+        alert("✅ نظر شما با موفقیت ثبت شد");
+        document.getElementById("surveyForm").reset();
+      })
+      .catch(error => {
+        alert("❌ خطا در ثبت نظر. لطفاً دوباره تلاش کنید.");
+      });
+    });
+  </script>
+</body>
+</html>

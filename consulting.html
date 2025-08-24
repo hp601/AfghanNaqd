@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>درخواست مشاوره تخصصی | افغان‌کَش</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; background-color: #f9f9f9; direction: rtl; padding: 30px; color: #333; }
+    .container { max-width: 600px; margin: auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.05); }
+    h2 { text-align: center; color: #0077cc; margin-bottom: 30px; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, textarea, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; }
+    button { margin-top: 20px; background: #0077cc; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>درخواست مشاوره تخصصی</h2>
+    <form id="consultForm">
+      <label for="name">نام شما</label>
+      <input type="text" id="name" required>
+
+      <label for="field">زمینه مشاوره</label>
+      <select id="field" required>
+        <option value="">انتخاب کنید</option>
+        <option value="حقوقی">حقوقی</option>
+        <option value="طبی">طبی</option>
+        <option value="زراعتی">زراعتی</option>
+        <option value="روان‌شناسی">روان‌شناسی</option>
+        <option value="آموزشی">آموزشی</option>
+      </select>
+
+      <label for="question">سوال یا مشکل شما</label>
+      <textarea id="question" rows="4" required></textarea>
+
+      <label for="contact">شماره تماس یا ایمیل</label>
+      <input type="text" id="contact" required>
+
+      <button type="submit">ارسال درخواست</button>
+    </form>
+  </div>
+</body>
+</html>

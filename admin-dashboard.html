@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ورود مدیر | افغان‌نقد</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; background-color: #f0f4f8; direction: rtl; margin: 0; padding: 0; }
+    .login-container { max-width: 400px; margin: 100px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.05); text-align: center; }
+    h2 { color: #0077cc; margin-bottom: 20px; }
+    input { width: 100%; padding: 12px; margin-top: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+    button { margin-top: 20px; background: #0077cc; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    .error { color: red; margin-top: 10px; }
+    .admin-panel { display: none; padding: 30px; max-width: 1000px; margin: auto; }
+    .section { background: #fff; margin-bottom: 25px; padding: 20px; border-radius: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.05); }
+    h3 { color: #0077cc; margin-bottom: 15px; }
+    ul { padding-right: 20px; margin: 0; }
+    ul li { margin-bottom: 10px; font-size: 16px; }
+    a { color: #0077cc; text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="login-container" id="login-box">
+    <h2>ورود مدیر افغان‌نقد</h2>
+    <input type="password" id="password" placeholder="رمز عبور را وارد کنید">
+    <button onclick="checkPassword()">ورود</button>
+    <div class="error" id="error-msg"></div>
+  </div>
+
+  <div class="admin-panel" id="admin-panel">
+    <h2 style="text-align:center;">🎛️ پنل مدیریت مرکزی افغان‌نقد</h2>
+
+    <div class="section">
+      <h3>📁 دسترسی به پنل مدیریت نهایی</h3>
+      <ul>
+        <li><a href="admin-panel.html">🔧 ورود به پنل مدیریت نهایی برای افزودن، ویرایش و حذف اطلاعات</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>📋 فرم‌ها و ثبت‌ها</h3>
+      <ul>
+        <li><a href="skills-form.html">فرم ثبت مهارت‌ها</a></li>
+        <li><a href="art-submit.html">فرم ارسال آثار هنری</a></li>
+        <li><a href="used-items-form.html">فرم ثبت اجناس دست‌دوم</a></li>
+        <li><a href="consulting.html">فرم درخواست مشاوره تخصصی</a></li>
+        <li><a href="survey.html">فرم نظرسنجی و بازخورد</a></li>
+        <li><a href="ads-center.html">فرم ثبت تبلیغات</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>🖥️ نمایش عمومی</h3>
+      <ul>
+        <li><a href="skills-display.html">نمایش مهارت‌ها</a></li>
+        <li><a href="art-display.html">نمایش آثار هنری</a></li>
+        <li><a href="used-items-display.html">نمایش اجناس دست‌دوم</a></li>
+        <li><a href="consulting-display.html">نمایش سوالات مشاوره‌ای</a></li>
+        <li><a href="consulting-answers.html">پاسخ‌های تخصصی مشاوران</a></li>
+        <li><a href="ads-display.html">نمایش تبلیغات و برنامه‌های اینترنتی</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>👥 کاربران و مشاوران</h3>
+      <ul>
+        <li><a href="consultants.html">معرفی مشاوران تخصصی</a></li>
+        <li><a href="register.html">ثبت‌نام کاربران جدید</a></li>
+        <li><a href="login.html">ورود به حساب کاربری</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const password = document.getElementById("password").value;
+      const correctPassword = "afghancash2025"; // رمز عبور دلخواه
+
+      if (password === correctPassword) {
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("admin-panel").style.display = "block";
+      } else {
+        document.getElementById("error-msg").innerText = "❌ رمز عبور نادرست است";
+      }
+    }
+  </script>
+</body>
+</html>

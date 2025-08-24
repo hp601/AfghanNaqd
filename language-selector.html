@@ -1,0 +1,25 @@
+<div id="language-bar" style="background:#0077cc; color:#fff; padding:10px 20px; text-align:center; font-family:'Vazirmatn', sans-serif;">
+  <span style="margin-left:10px;">🌐 انتخاب زبان:</span>
+  <select id="language-select" onchange="changeLanguage()" style="padding:6px; border-radius:6px; font-size:14px;">
+    <option value="fa">فارسی</option>
+    <option value="ps">پشتو</option>
+    <option value="en">English</option>
+  </select>
+</div>
+
+<script>
+  function changeLanguage() {
+    const lang = document.getElementById("language-select").value;
+    localStorage.setItem("afghancash-lang", lang);
+    location.reload(); // در آینده می‌توان بدون reload تغییر داد
+  }
+
+  // تنظیم زبان انتخاب‌شده هنگام بارگذاری صفحه
+  window.onload = function() {
+    const savedLang = localStorage.getItem("afghancash-lang") || "fa";
+    document.getElementById("language-select").value = savedLang;
+
+    // در اینجا می‌توان متن‌ها را بر اساس زبان تغییر داد
+    // برای مثال: اگر savedLang === "en" then change headers to English
+  };
+</script>

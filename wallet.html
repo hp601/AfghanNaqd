@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title id="title">کیف پول | افغان‌نقد</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; background-color: #f0f4f8; direction: rtl; margin: 0; padding: 0; color: #333; }
+    #language-bar { background:#0077cc; color:#fff; padding:10px 20px; text-align:center; }
+    #language-bar select { padding:6px; border-radius:6px; font-size:14px; }
+    .container { max-width: 700px; margin: auto; padding: 30px; }
+    .wallet-box, .form-box, .history-box {
+      background: #fff; padding: 25px; border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05); margin-bottom: 30px;
+    }
+    h2 { color: #0077cc; margin-bottom: 20px; text-align: center; }
+    .balance { font-size: 24px; font-weight: bold; margin-bottom: 10px; text-align: center; }
+    .label { font-size: 14px; color: #666; margin-bottom: 20px; text-align: center; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, select, textarea {
+      width: 100%; padding: 10px; margin-top: 5px;
+      border: 1px solid #ccc; border-radius: 6px;
+    }
+    button {
+      margin-top: 20px; background: #0077cc; color: #fff;
+      border: none; padding: 12px; width: 100%;
+      border-radius: 6px; font-size: 16px; cursor: pointer;
+    }
+    .history-item { border-bottom: 1px solid #eee; padding: 10px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- انتخاب زبان -->
+  <div id="language-bar">
+    🌐 <span id="langLabel">انتخاب زبان:</span>
+    <select id="language-select" onchange="changeLanguage()">
+      <option value="fa">فارسی</option>
+      <option value="ps">پشتو</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <div class="container">
+
+    <!-- نمایش موجودی -->
+    <div class="wallet-box">
+      <h2 id="walletTitle">کیف پول شما</h2>
+      <div class="balance" id="balanceAmount">AFN 1,250</div>
+      <div class="label" id="balanceLabel">موجودی فعلی شما</div>
+    </div>
+
+    <!-- فرم برداشت -->
+    <div class="form-box">
+      <h2 id="withdrawTitle">درخواست برداشت</h2>
+      <form>
+        <label id="withdrawAmountLabel">مقدار مورد نظر (AFN)</label>
+        <input type="number" placeholder="مثلاً 500">
+
+        <label id="withdrawMethodLabel">روش برداشت</label>
+        <select>
+          <option value="hesabpay">HesabPay</option>
+          <option value="bank">حساب بانکی</option>
+          <option value="cash">نقدی حضوری</option>
+        </select>
+
+        <label id="withdrawNoteLabel">یادداشت یا توضیح</label>
+        <textarea rows="3" placeholder="مثلاً شماره حساب یا محل دریافت"></textarea>
+
+        <button type="submit" id="withdrawBtn">ارسال درخواست برداشت</button>
+      </form>
+    </div>
+
+    <!-- فرم انتقال -->
+    <div class="form-box">
+      <h2 id="transferTitle">انتقال به کاربر دیگر</h2>
+      <form>
+        <label id="transferUserLabel">ایمیل یا شناسه کاربر مقصد</label>
+        <input type="text" placeholder="user@example.com">
+
+        <label id="transferAmountLabel">مقدار انتقال (AFN)</label>
+        <input type="number" placeholder="مثلاً 300">
+
+        <button type="submit" id="transferBtn">ارسال انتقال</button>
+      </form>
+    </div>
+
+    <!-- تاریخچه درآمد -->
+    <div class="history-box">
+      <h2 id="historyTitle">تاریخچه درآمد</h2>
+      <div class="history-item">+250 AFN از ثبت مهارت | 2025/08/20</div>
+      <div class="history-item">+500 AFN از تبلیغات مشاهده‌شده | 2025/08/18</div>
+      <div class="history-item">+100 AFN از پاسخ مشاوره | 2025/08/15</div>
+    </div>
+
+  </div>
+
+  <script src="language.js"></script>
+</body>
+</html>
